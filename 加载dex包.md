@@ -4,8 +4,6 @@
 
 动态加载dex包的方式有一定的局限性，应用无法直接使用包内的类，如果包中某函数的输入或输出是一个包内部的类，在应用中只能用繁琐的反射来获取结果。同时应用无法实例化包内部的接口，这使得回调的实现变得困难。我们给出的解决方式是在应用中额外导入一个库[NcnnLibrary](https://github.com/euxcet/AutoAction/tree/main/android/DataCollection/NcnnLibrary/src/main/java/com/example/ncnnlibrary)(*名称可能被修改*)来保存一些对包和应用都可见的类，这些类被用在包的输入和输出中，使得调用变得容易。[NcnnLibrary](https://github.com/euxcet/AutoAction/tree/main/android/DataCollection/NcnnLibrary/src/main/java/com/example/ncnnlibrary/communicate)中还保存着ncnn这个神经网络前向计算框架，其中的c++代码无法被放入dex包中。
 
-
-
 启动情境包识别的示例代码如下：
 
 ```java
